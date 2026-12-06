@@ -1,0 +1,139 @@
+.panel {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 520px;
+  color: #eefcfb;
+  background: linear-gradient(155deg, #124651, #0a333e);
+  border: 1px solid #69c3c59c;
+  border-radius: var(--radius-card);
+  padding: clamp(18px, 2.5vw, 30px);
+  box-shadow: 0 24px 60px #001f2b60, inset 0 1px #ffffff14;
+}
+
+@media (min-width: 901px) {
+  .panel {
+    translate: 0 -24px;
+  }
+}
+
+.panel h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  letter-spacing: -.035em;
+}
+
+.choices {
+  min-width: 0;
+  margin: 16px 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  margin-bottom: 8px;
+  color: #c2e4e5;
+  font-size: .875rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.option span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 11px;
+  border: 1px solid #629496;
+  border-radius: var(--radius-control);
+  color: #ebf9f8;
+  font-size: .8rem;
+  font-weight: 650;
+  transition: background-color var(--interaction-time) ease;
+}
+
+.option:hover span,
+.option input:focus-visible + span {
+  background: #235a64;
+}
+
+.option input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.option input:focus-visible + span {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.steps {
+  display: none;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel:has(input[value="calls"]:checked) [data-workflow="calls"],
+.panel:has(input[value="follow-ups"]:checked) [data-workflow="follow-ups"],
+.panel:has(input[value="inquiries"]:checked) [data-workflow="inquiries"] {
+  display: grid;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: -14px;
+  left: 19px;
+  border-left: 1px dashed #60969a;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #a5f9ed;
+  background: #174f5a;
+}
+
+.stage {
+  color: #a7dddc;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.step p {
+  margin: 0;
+  color: #eefcfb;
+  font-size: .94rem;
+  line-height: 1.35;
+}
