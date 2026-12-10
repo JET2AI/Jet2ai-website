@@ -1,0 +1,102 @@
+.comparison {
+  display: grid;
+  gap: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 28px);
+}
+
+.plan {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: 0 9px 32px #063c3b0d;
+}
+
+.planHeader {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+  background: #e4f4ef;
+}
+
+.planHeader h3 {
+  min-height: 2.25em;
+  font-size: clamp(1.4rem, 2.7vw, 2rem);
+  text-wrap: balance;
+}
+
+.planHeader .price {
+  color: var(--teal-hover);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.plan:nth-child(2) .planHeader {
+  background: linear-gradient(120deg, #0a303a, #11616a);
+  color: #fff;
+}
+
+.plan:nth-child(2) .price {
+  color: var(--mint);
+}
+
+.planBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 15px;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.inclusions {
+  display: grid;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.inclusions > p {
+  color: var(--ink);
+}
+
+.delivery {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--surface-tint);
+}
+
+.delivery svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--teal-hover);
+}
+
+.action {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planHeader h3 {
+    min-height: 0;
+  }
+}

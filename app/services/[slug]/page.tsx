@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import { approaches, categories, consultation as consultationCta, inquiry, services } from "../../content";
-import InteriorPage from "../../interior-page";
+import { notFound, permanentRedirect } from "next/navigation";
+import { categories, consultation, services } from "../../content";
+import { channelPages, serviceCopy } from "../service-copy";
+import { AssessmentPage, ConsultationPage } from "../service-sections";
+import { ChannelPage, RecruitmentPage, ShopifyPage } from "../tailored-pages";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const pages = {
+  "business-assessments": { title: "Business Assessments", Component: AssessmentPage },
+  "business-consultations": { title: "Consultation Services", Component: ConsultationPage },
+  "web-development": { title: "Shopify Web Development", Component: ShopifyPage },
+  "recruitment-services": { title: "Recruitment Services", Component: RecruitmentPage },
+};
 
 export function generateStaticParams() {
   return [...new Set([...services, ...categories].map(({ slug }) => slug))].map((slug) => ({ slug }));
@@ -13,43 +20,26 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  return { title: (services.find((item) => item.slug === slug) ?? categories.find((item) => item.slug === slug))?.name };
+  const page = Object.hasOwn(pages, slug) ? pages[slug as keyof typeof pages] : undefined;
+  return { title: page?.title ?? (services.find((item) => item.slug === slug) ?? categories.find((item) => item.slug === slug))?.name };
 }
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
-  const service = services.find((item) => item.slug === slug);
-  const category = categories.find((item) => item.slug === slug);
-  const backLink = <Link className="text-link" href="/#services"><ArrowLeft size={16} aria-hidden="true" /> All services</Link>;
 
-  if (service) {
-    const assessment = slug === "business-assessments";
-    const consultation = slug === "business-consultations";
-    const [assessmentDetails, consultationDetails, tailoredDetails] = approaches;
-    const details = assessment ? assessmentDetails : consultation ? consultationDetails : tailoredDetails;
-    return (
-      <InteriorPage title={service.name} description={service.description} backLink={backLink}>
-        <section className="expectation">
-          <h2>What to expect</h2>
-          <p>{details.how}</p>
-        </section>
-        {assessment || consultation ? (
-          <a className="button" href={inquiry(service.name)}>{assessment ? "Request an Assessment by Email" : "Request a Consultation by Email"}</a>
-        ) : (
-          <Link className="button" href={consultationCta.href}>{consultationCta.label}</Link>
-        )}
-      </InteriorPage>
-    );
+  if (slug === "consultation") permanentRedirect(consultation.href);
+  if (slug === "assessment") permanentRedirect("/services/business-assessments");
+  if (slug === "shopify-web-development") permanentRedirect("/services/web-development");
+
+  if (slug === "ai" || slug === "marketing") return <ChannelPage channel={slug} />;
+
+  if (Object.hasOwn(pages, slug)) {
+    const { Component } = pages[slug as keyof typeof pages];
+    return <Component />;
   }
 
-  if (!category) notFound();
-  return (
-    <InteriorPage title={category.name} backLink={backLink}>
-      <div className="service-grid">
-        {category.items.map(({ slug, name, icon: Icon }) => (
-          <Link className="service-card" key={slug} href={`/services/${slug}`}><Icon size={25} aria-hidden="true" /><span>{name}</span></Link>
-        ))}
-      </div>
-    </InteriorPage>
-  );
+  if (channelPages.ai.slugs.some((item) => item === slug)) return <ChannelPage channel="ai" service={slug as keyof typeof serviceCopy} />;
+  if (channelPages.marketing.slugs.some((item) => item === slug)) return <ChannelPage channel="marketing" service={slug as keyof typeof serviceCopy} />;
+
+  notFound();
 }

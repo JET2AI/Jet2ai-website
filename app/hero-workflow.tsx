@@ -39,7 +39,7 @@ const stages = [
 
 export default function HeroWorkflow() {
   return (
-    <section className={styles.panel} aria-labelledby="workflow-heading">
+    <section className={styles.panel} id="example-workflow" aria-labelledby="workflow-heading">
       <h2 id="workflow-heading">Explore an example workflow</h2>
       <fieldset className={styles.choices}>
         <legend>Choose a business challenge</legend>
