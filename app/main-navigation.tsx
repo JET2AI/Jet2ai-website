@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ServiceMenu from "./service-menu";
 
-export default function MainNavigation({ services }: { services: { name: string; slug: string }[] }) {
+export default function MainNavigation({ services }: { services: { name: string; href: string }[] }) {
   const pathname = usePathname();
 
   return (

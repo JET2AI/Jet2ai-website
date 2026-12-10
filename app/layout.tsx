@@ -18,7 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <header className="site-header">
           <div className="shell header-inner">
             <Link className="brand" href="/"><Zap aria-hidden="true" size={23} fill="currentColor" /> Jet<span>2</span>AI</Link>
-            <MainNavigation services={categories.map(({ name, slug }) => ({ name, slug }))} />
+            <MainNavigation services={categories.map(({ name, href }) => ({ name, href }))} />
             <Link className="button button-small header-cta" href={consultation.href}>{consultation.label} <MoveUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </header>

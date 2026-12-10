@@ -19,34 +19,34 @@ export const services = [
 ];
 
 export const categories = [
-  { name: "AI Services", slug: "ai", items: services.slice(0, 4) },
-  { name: "Marketing Services", slug: "marketing", items: services.slice(7, 10) },
-  { name: "Consultation Services", slug: "consultation", items: services.slice(5, 6) },
-  { name: "Assessment Services", slug: "assessment", items: services.slice(4, 5) },
-  { name: "Web Development Services", slug: "web-development", items: services.slice(6, 7) },
-  { name: "Recruitment Services", slug: "recruitment-services", items: services.slice(10) },
+  { name: "AI Services", slug: "ai", href: "/services/ai", explore: "Explore AI Services", items: services.slice(0, 4) },
+  { name: "Marketing Services", slug: "marketing", href: "/services/marketing", explore: "Explore Marketing Services", items: services.slice(7, 10) },
+  { name: "Consultation Services", slug: "consultation", href: consultation.href, items: services.slice(5, 6) },
+  { name: "Assessment Services", slug: "assessment", href: "/services/business-assessments", items: services.slice(4, 5) },
+  { name: "Web Development Services", slug: "web-development", href: "/services/web-development", explore: "Explore Shopify Web Development", items: services.slice(6, 7) },
+  { name: "Recruitment Services", slug: "recruitment-services", href: "/services/recruitment-services", explore: "Explore Recruitment Services", items: services.slice(10) },
 ];
 
 export const approaches = [
   {
     title: "The Business Assessment (PDF Audit)",
     best: "Business owners who want a clear, objective look at what's holding them back.",
-    how: "We review a specific area--or your entire online presence--and deliver a straightforward PDF report outlining your current gaps and weaknesses. (Note: This is a diagnostic report only and does not include implementation or custom solutions.)",
+    how: "We review a specific area or your entire online presence and deliver a straightforward PDF report outlining your current gaps and weaknesses. (Note: This is a diagnostic report only and does not include implementation or custom solutions.)",
     label: "Order an Assessment",
     href: "/services/business-assessments",
   },
   {
     title: "Standalone Business Consultation",
     best: "Leaders who want expert eyes on their business and a clear roadmap, with zero obligation to buy ongoing services.",
-    how: "You purchase and schedule a dedicated consultation session with our team on its own--completely separate from any service purchase. We analyze your business, uncover hidden weaknesses, and hand you our honest feedback and tailored solutions. You are free to take that roadmap and execute it yourself--no strings attached.",
+    how: "You purchase and schedule a dedicated consultation session with our team on its own, completely separate from any service purchase. We analyze your business, uncover hidden weaknesses, and hand you our honest feedback and tailored solutions. You are free to take that roadmap and execute it yourself, no strings attached.",
     label: "Book a Standalone Consultation",
     href: consultation.href,
   },
   {
     title: "Tailored Services (Consultation Required)",
     best: "Businesses ready for us to build their AI systems, develop their Shopify store, manage an individual marketing channel (TikTok, YouTube Shorts, or Facebook Ads), or handle recruitment.",
-    how: "Because we don't believe in one-size-fits-all solutions, you cannot buy a service on its own without first purchasing and completing a consultation. We do the consultation to give you our feedback, present tailored solutions, and see what you actually need--and then both sides decide if we are a good fit to work together before any service moves forward.",
-    label: "Schedule Your Consultation to Begin",
-    href: consultation.href,
+    how: "Because we don't believe in one-size-fits-all solutions, you cannot buy a service on its own without first purchasing and completing a consultation. We do the consultation to give you our feedback, present tailored solutions, and see what you actually need. Then both sides decide if we are a good fit to work together before any service moves forward.",
+    label: "Explore Tailored Services",
+    href: "/services",
   },
 ];

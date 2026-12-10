@@ -1,0 +1,170 @@
+.body {
+  display: grid;
+  gap: clamp(38px, 6vw, 76px);
+  padding-block: clamp(38px, 6vw, 76px);
+}
+
+.section {
+  display: grid;
+  justify-items: start;
+  gap: clamp(16px, 2.5vw, 26px);
+}
+
+.section h2,
+.callout h2 {
+  font-size: clamp(1.85rem, 3.8vw, 3rem);
+  text-wrap: balance;
+}
+
+.section header p {
+  margin-top: 10px;
+}
+
+.section p,
+.card p {
+  max-width: 75ch;
+  color: var(--muted);
+}
+
+.gridTwo,
+.gridThree {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.gridThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-tint);
+}
+
+.card h3 {
+  font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+}
+
+.card h3 a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.card h3 a svg {
+  flex: none;
+  align-self: center;
+  color: var(--teal);
+}
+
+.card h3 a:is(:hover, :focus-visible) {
+  color: var(--teal-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.card :global(.button) {
+  margin-top: auto;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-control);
+  background: #dcf1ed;
+  color: var(--teal-hover);
+}
+
+.detail {
+  width: 100%;
+  gap: 22px;
+  background: #fff;
+}
+
+.callout {
+  --focus-ring: #fff;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: clamp(24px, 4vw, 50px);
+  border-radius: var(--radius-card);
+  background: radial-gradient(ellipse at 100% 80%, #125f65, transparent 74%), #0a303a;
+  color: #fff;
+}
+
+.callout p {
+  max-width: 74ch;
+  color: #dcefed;
+}
+
+.callout .card {
+  border-color: #a0deda4d;
+  background: #0e414a;
+}
+
+.callout .icon {
+  background: #80e9db23;
+  color: var(--mint);
+}
+
+.callout :global(.button) {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.callout :global(.button):is(:hover, :focus-visible) {
+  background: var(--accent-hover);
+}
+
+.note {
+  padding: 14px 18px;
+  border-left: 3px solid var(--teal);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--surface-tint);
+}
+
+.terms {
+  width: 100%;
+  margin: 0;
+}
+
+.terms > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.terms dt {
+  font-weight: 700;
+}
+
+.terms dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .gridThree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .gridTwo,
+  .terms > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
