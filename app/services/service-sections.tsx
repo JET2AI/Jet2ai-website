@@ -1,6 +1,6 @@
-import { Check, Clock3, FileText, Mail } from "lucide-react";
+import { Check, Clock3, FileText } from "lucide-react";
 import Link from "next/link";
-import { consultation, email, inquiry, services } from "../content";
+import { consultation, email, services } from "../content";
 import { DetailHero, DetailShortcuts, Highlight } from "../service-design";
 import styles from "../service-design.module.css";
 import advisory from "./advisory.module.css";
@@ -8,11 +8,6 @@ import { assessmentPlans, consultationPlans } from "./service-copy";
 
 type Term = { title: string; body: string };
 type Plan = (typeof consultationPlans)[number] & { note?: string };
-
-function gmailComposeUrl(subject: string) {
-  const query = new URLSearchParams({ view: "cm", fs: "1", to: email, su: subject });
-  return `https://mail.google.com/mail/?${query}`;
-}
 
 function Terms({ items }: { items: Term[] }) {
   return (
@@ -48,17 +43,6 @@ function PlanCards({ plans, assessment = false }: { plans: Plan[]; assessment?: 
                   <p><strong>Delivery:</strong> Within 7–10 business days after payment and receipt of the required business information.</p>
                 </div>
               )}
-              <div className={advisory.action}>
-                <a
-                  className="button"
-                  href={gmailComposeUrl(title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Mail size={17} aria-hidden="true" />
-                  {assessment ? "Request an Assessment by Email" : "Request a Consultation by Email"}
-                </a>
-              </div>
             </div>
           </article>
         ))}
@@ -72,7 +56,10 @@ export function ConsultationPage() {
   return (
     <>
       <DetailHero label="Consultation Services" title="Focused Strategy & Business Consultations" icon={Icon}
-        description="Real diagnosis, honest feedback, and tailored recommendations, whether you want a standalone roadmap or the starting point for a service build.">
+        description={[
+          "You can purchase a consultation as a standalone service, with no obligation to purchase additional services. If you’re interested in working with Jet2AI, a consultation is also the first step toward exploring our services and determining whether we’re a good fit.",
+          `To request a consultation, email us at ${email}. You can choose from the following consultation options:`,
+        ]}>
         <DetailShortcuts items={[{ id: "compare-options", label: "Compare Consultations" }, { id: "request-details", label: "How Consultations Work" }]} />
       </DetailHero>
       <div className={`shell ${styles.body}`}>
@@ -82,7 +69,6 @@ export function ConsultationPage() {
             { title: "Standalone Option", body: "You can purchase either consultation on its own with no obligation to buy ongoing services. Take the feedback and recommendations and run with them yourself." },
             { title: "Required Before Services (No Guaranteed Acceptance)", body: "If you want to purchase a service from Jet2AI, completing a consultation comes first, but it does not guarantee that we will take you as a client. After the consultation, our team discusses what we found and evaluates whether we are a good fit for each other. You decide if you want to purchase the service from us, and we decide if we take you on as a client." },
           ]} />
-          <p>Email us at <a className="text-link" href={inquiry("Business Consultation")}>{email}</a> to request a consultation.</p>
         </Highlight>
       </div>
     </>
@@ -100,11 +86,11 @@ export function AssessmentPage() {
         <PlanCards plans={assessmentPlans} assessment />
         <Highlight id="request-details" title="What This Assessment Is and Isn’t">
           <Terms items={[
-            { title: "Diagnostic PDF Only", body: "You get a written breakdown pointing out potential flaws, gaps, mistakes, and how your business appears online in the targeted area or across your broader presence." },
-            { title: "Not a Consultation or Fix Guide", body: "This does not include a live meeting or actionable steps/solutions to fix the issues." },
+            { title: "Diagnostic PDF Only", body: "You receive a written breakdown identifying potential flaws, gaps, mistakes, and how your business appears online within the selected service area or across your broader online presence." },
+            { title: "Not a Consultation or Fix Guide", body: "This assessment does not include a live meeting or actionable steps or solutions to fix the identified issues." },
           ]} />
-          <p>If you want a live discussion with tailored feedback and solutions, check out <Link className="text-link" href={consultation.href}>Consultation Services</Link>.</p>
-          <p>Email us at <a className="text-link" href={inquiry("Business Assessment")}>{email}</a> to request an assessment.</p>
+          <p>If you want a live discussion with tailored feedback and recommendations, explore our <Link className="text-link" href={consultation.href}>Consultation Services</Link>.</p>
+          <p>To request an assessment, email us at {email}.</p>
         </Highlight>
       </div>
     </>
