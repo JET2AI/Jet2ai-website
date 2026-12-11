@@ -7,12 +7,14 @@ import styles from "./service-design.module.css";
 export function DetailHero({ label, title, description, icon: Icon, backHref = "/services", backLabel = "All services", children }: {
   label: string;
   title: string;
-  description?: string;
+  description?: string | readonly string[];
   icon: LucideIcon;
   backHref?: string;
   backLabel?: string;
   children?: ReactNode;
 }) {
+  const paragraphs = typeof description === "string" ? [description] : description;
+
   return (
     <header className={styles.hero}>
       <div className={`shell ${styles.heroInner}`}>
@@ -20,7 +22,7 @@ export function DetailHero({ label, title, description, icon: Icon, backHref = "
           <Link className={styles.backLink} href={backHref}><ArrowLeft size={16} aria-hidden="true" />{backLabel}</Link>
           <p className={styles.label}>{label}</p>
           <h1>{title}</h1>
-          {description && <p className={styles.description}>{description}</p>}
+          {paragraphs?.map((paragraph) => <p className={styles.description} key={paragraph}>{paragraph}</p>)}
           {children}
         </div>
         <div className={styles.emblem} aria-hidden="true"><Icon strokeWidth={1.4} /></div>

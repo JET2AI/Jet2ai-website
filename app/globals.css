@@ -36,14 +36,14 @@ h3{font-size:1.45rem}
 .brand svg{margin-right:6px;color:var(--teal)}
 .brand span{color:var(--teal)}
 .main-nav,.footer-group nav{display:flex;align-items:center;gap:clamp(14px,2.6vw,32px);font-weight:650;font-size:.94rem}
-.main-nav>a,.service-nav-link,.main-nav summary{display:flex;align-items:center;min-height:44px}
+.main-nav>a,.main-nav summary{display:flex;align-items:center;min-height:44px}
 .main-nav :where(a,summary):is(:hover,:focus-visible,[aria-current]),.text-link:is(:hover,:focus-visible),.footer-group a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 .main-nav :where(a,summary):is(:hover,[aria-current]){color:var(--teal-hover)}
 .main-nav :where(a,summary)[aria-current]{text-decoration-thickness:2px}
-.service-nav{position:relative;display:flex;align-items:center;gap:2px}
-.dropdown summary{justify-content:center;min-width:36px;border-radius:var(--radius-control);cursor:pointer;list-style:none}
+.dropdown{position:relative}
+.dropdown summary{justify-content:center;gap:6px;border-radius:var(--radius-control);cursor:pointer;list-style:none}
 .dropdown summary::-webkit-details-marker{display:none}
-.dropdown summary:is(:hover,:focus-visible){background:var(--tint)}
+.dropdown summary:focus-visible{background:var(--tint)}
 .dropdown summary svg{transition:transform var(--interaction-time) ease}
 .dropdown[open] summary svg{transform:rotate(180deg)}
 .dropdown-panel{position:absolute;top:100%;left:-12px;min-width:235px;max-width:calc(100vw - 42px);max-height:60dvh;overflow:auto;display:grid;padding:8px;background:white;border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:0 12px 30px #092e3222}
