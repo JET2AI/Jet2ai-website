@@ -46,7 +46,7 @@ h3{font-size:1.45rem}
 .dropdown summary:focus-visible{background:var(--tint)}
 .dropdown summary svg{transition:transform var(--interaction-time) ease}
 .dropdown[open] summary svg{transform:rotate(180deg)}
-.dropdown-panel{position:absolute;top:100%;left:-12px;min-width:235px;max-width:calc(100vw - 42px);max-height:60dvh;overflow:auto;display:grid;padding:8px;background:white;border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:0 12px 30px #092e3222}
+.dropdown-panel{position:absolute;top:100%;left:-12px;min-width:235px;max-width:calc(100vw - 42px);max-height:60dvh;overflow:auto;display:grid;gap:4px;padding:8px;background:white;border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:0 12px 30px #092e3222}
 .dropdown-panel a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:var(--radius-control)}
 .dropdown-panel a:is(:hover,:focus-visible,[aria-current]){background:var(--tint)}
 .button,.text-link{display:inline-flex;align-items:center;gap:10px;font-weight:750;line-height:1.3}

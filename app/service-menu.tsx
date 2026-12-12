@@ -56,7 +56,6 @@ export default function ServiceMenu({ items, pathname }: { items: { name: string
         Services <ChevronDown size={15} aria-hidden="true" />
       </summary>
       <div className="dropdown-panel">
-        <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} onClick={close}>All Services</Link>
         {items.map(({ name, href }) => (
           <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}>{name}</Link>
         ))}
