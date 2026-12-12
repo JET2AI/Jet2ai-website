@@ -15,6 +15,11 @@ export default function ServiceMenu({ items, pathname }: { items: { name: string
   }, []);
 
   useEffect(() => {
+    function dismissOutsideMenu(event: Event) {
+      const details = menu.current;
+      if (details?.open && event.target instanceof Node && !details.contains(event.target)) close();
+    }
+
     function dismissOnEscape(event: KeyboardEvent) {
       const details = menu.current;
       if (event.key !== "Escape" || !details?.open) return;
@@ -25,7 +30,13 @@ export default function ServiceMenu({ items, pathname }: { items: { name: string
     }
 
     document.addEventListener("keydown", dismissOnEscape);
-    return () => document.removeEventListener("keydown", dismissOnEscape);
+    document.addEventListener("pointerdown", dismissOutsideMenu);
+    document.addEventListener("focusin", dismissOutsideMenu);
+    return () => {
+      document.removeEventListener("keydown", dismissOnEscape);
+      document.removeEventListener("pointerdown", dismissOutsideMenu);
+      document.removeEventListener("focusin", dismissOutsideMenu);
+    };
   }, [close]);
 
   const current = pathname === "/services" || pathname.startsWith("/services/") ? "true" : undefined;
@@ -43,9 +54,6 @@ export default function ServiceMenu({ items, pathname }: { items: { name: string
       onPointerLeave={(event) => {
         if (event.pointerType === "mouse" && openedByHover.current && !event.currentTarget.contains(document.activeElement)) close();
       }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) close();
-      }}
     >
       <summary ref={summary} aria-current={current} onClick={(event) => {
         if (event.detail > 0 && openedByHover.current && menu.current?.open) {
@@ -57,7 +65,7 @@ export default function ServiceMenu({ items, pathname }: { items: { name: string
       </summary>
       <div className="dropdown-panel">
         {items.map(({ name, href }) => (
-          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}>{name}</Link>
+          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onNavigate={close}>{name}</Link>
         ))}
       </div>
     </details>
