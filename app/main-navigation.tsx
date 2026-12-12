@@ -12,7 +12,7 @@ export default function MainNavigation({ services }: { services: { name: string;
       <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</Link>
       <ServiceMenu items={services} pathname={pathname} />
       <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About Us</Link>
-      <Link href="/careers" aria-current={pathname === "/careers" ? "page" : undefined}>Careers</Link>
+      <Link href="/careers" aria-current={pathname === "/careers" ? "page" : pathname.startsWith("/careers/") ? "true" : undefined}>Careers</Link>
     </nav>
   );
 }
