@@ -21,7 +21,7 @@ export default function CareersPage() {
             <span className={styles.listingIcon}><BriefcaseBusiness size={22} aria-hidden="true" /></span>
             <h2>{job.listingTitle}</h2>
             <ul className={styles.listingFacts}>
-              {["Territories", "Compensation"].map((fact) => job.facts[fact] && <li key={fact}>{job.facts[fact]}</li>)}
+              <li>Worldwide</li>
             </ul>
             <Link className="button" href={`/careers/${job.slug}`} aria-label={`Click to apply for ${job.listingTitle}`}>
               Click to apply <ArrowUpRight size={17} aria-hidden="true" />
